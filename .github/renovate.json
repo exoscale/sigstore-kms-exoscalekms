@@ -1,7 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>exoscale/github-actions:renovate-default.json"
+  "extends": ["config:recommended"],
+  "configMigration": true,
+  "github-actions": {
+    "enabled": false
+  },
+  "schedule": ["after 8am and before 5pm every weekday"],
+  "minimumReleaseAge": "3 days",
+  "labels": ["dependencies", "HOLD :hand:", "triggered_by:renovate"],
+  "prBodyNotes": [
+    "Renovate PRs do not require formal approval for merging. However, please ensure you review the changes and verify that all necessary tests pass before proceeding with the merge."
   ],
   "postUpdateOptions": ["gomodTidy"],
   "osvVulnerabilityAlerts": true,
@@ -10,6 +18,12 @@
     "labels": ["dependencies", "security", "triggered_by:renovate"]
   },
   "packageRules": [
+    {
+      "description": "Disable minimum release age for exoscale go packages",
+      "matchManagers": ["gomod"],
+      "matchPackageNames": ["github.com/exoscale/*"],
+      "minimumReleaseAge": 0
+    },
     {
       "description": "Bump the Go version in go.mod",
       "matchDepNames": ["go"],
