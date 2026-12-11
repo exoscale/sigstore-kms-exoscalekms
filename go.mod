@@ -1,6 +1,6 @@
 module github.com/exoscale/sigstore-kms-exoscalekms
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/exoscale/egoscale/v3 v3.1.63
